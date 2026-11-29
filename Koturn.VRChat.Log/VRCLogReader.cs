@@ -181,7 +181,11 @@ namespace Koturn.VRChat.Log
             var filePath = GetFilePath(stream);
             FilePath = filePath;
             FileName = filePath == null ? null : Path.GetFileName(filePath);
+#if NET5_0_OR_GREATER
+            _buffer = GC.AllocateUninitializedArray<byte>(bufferSize);
+#else
             _buffer = new byte[bufferSize];
+#endif  // NET5_0_OR_GREATER
             _leaveOpen = leaveOpen;
         }
 
@@ -269,7 +273,11 @@ namespace Koturn.VRChat.Log
                     {
                         // Extend buffer.
                         offset -= offsetParsed;
+#if NET5_0_OR_GREATER
+                        var newBuffer = GC.AllocateUninitializedArray<byte>(buffer.Length << 1);
+#else
                         var newBuffer = new byte[buffer.Length << 1];
+#endif  // NET5_0_OR_GREATER
                         Buffer.BlockCopy(buffer, offsetParsed, newBuffer, 0, offset);
                         buffer = newBuffer;
                         offsetParsed = 0;
