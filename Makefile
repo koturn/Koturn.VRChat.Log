@@ -10,6 +10,7 @@ TARGET_NETSTD20 = netstandard2.0
 TARGET_NET8 = net8.0
 TARGET_NET9 = net9.0
 TARGET_NET10 = net10.0
+TARGET_NET11 = net11.0
 RM = del /F /Q
 RMDIR = rmdir /S /Q
 
@@ -22,7 +23,7 @@ build:
 restore:
 	dotnet restore $(SOLUTION_FILE)
 
-deploy: deploy-$(TARGET_NETSTD20) deploy-$(TARGET_NET8) deploy-$(TARGET_NET9) deploy-$(TARGET_NET10)
+deploy: deploy-$(TARGET_NETSTD20) deploy-$(TARGET_NET8) deploy-$(TARGET_NET9) deploy-$(TARGET_NET10) deploy-$(TARGET_NET11)
 
 deploy-$(TARGET_NETSTD20):
 	-dotnet publish -c $(BUILD_CONFIG) -f $(TARGET_NETSTD20) \
@@ -62,6 +63,16 @@ deploy-$(TARGET_NET10):
 		$(ARTIFACTS_BASENAME)-$(TARGET_NET10).zip 2>NUL
 	cd $(ARTIFACTS_BASEDIR)
 	powershell Compress-Archive -Path $(ARTIFACTS_SUBDIR_BASENAME)-$(TARGET_NET10) -DestinationPath ..\$(ARTIFACTS_BASENAME)-$(TARGET_NET10).zip
+	cd $(MAKEDIR)
+
+deploy-$(TARGET_NET11):
+	-dotnet publish -c $(BUILD_CONFIG) -f $(TARGET_NET11) \
+		-p:PublishDir=..\$(ARTIFACTS_BASEDIR)\$(ARTIFACTS_SUBDIR_BASENAME)-$(TARGET_NET11) \
+		$(MAIN_PROJECT_FILE)
+	-$(RM) $(ARTIFACTS_BASEDIR)\$(ARTIFACTS_SUBDIR_BASENAME)-$(TARGET_NET11)\*.pdb \
+		$(ARTIFACTS_BASENAME)-$(TARGET_NET11).zip 2>NUL
+	cd $(ARTIFACTS_BASEDIR)
+	powershell Compress-Archive -Path $(ARTIFACTS_SUBDIR_BASENAME)-$(TARGET_NET11) -DestinationPath ..\$(ARTIFACTS_BASENAME)-$(TARGET_NET11).zip
 	cd $(MAKEDIR)
 
 clean:

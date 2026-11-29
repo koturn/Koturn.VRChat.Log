@@ -14,6 +14,7 @@ Simple VRChat Log Parser and Watcher library.
 - .NET 8.0
 - .NET 9.0
 - .NET 10.0
+- .NET 11.0
 
 ## Usage (Sample code)
 
