@@ -131,7 +131,7 @@ namespace Koturn.VRChat.Log
         /// <summary>
         /// Log lines.
         /// </summary>
-        private readonly List<string> _messages = new(InternalDefaultListCapacity);
+        private readonly List<string> _messages = [with(InternalDefaultListCapacity)];
         /// <summary>
         /// true to leave the <see cref="LogReader"/> open after the <see cref="VRCBaseLogParser"/> object is disposed; otherwise, false.
         /// </summary>
@@ -355,7 +355,7 @@ namespace Koturn.VRChat.Log
                     filePathList.Add(filePath);
                 }
             }
-            return filePathList.ToArray();
+            return [.. filePathList];
         }
 
         /// <summary>

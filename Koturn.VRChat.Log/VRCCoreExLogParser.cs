@@ -844,10 +844,7 @@ namespace Koturn.VRChat.Log
                 return false;
             }
 
-            if (TonRoundInfo != null)
-            {
-                TonRoundInfo.Result = TonRoundResult.Lose;
-            }
+            TonRoundInfo?.Result = TonRoundResult.Lose;
 
             OnTonRoundFinished(TonRoundResult.Lose);
             TonRoundInfo = null;
@@ -873,10 +870,7 @@ namespace Koturn.VRChat.Log
 
             if (firstLine.Length == 6)
             {
-                if (TonRoundInfo != null)
-                {
-                    TonRoundInfo.Result = TonRoundResult.Win;
-                }
+                TonRoundInfo?.Result = TonRoundResult.Win;
 
                 OnTonRoundFinished(TonRoundResult.Win);
 
@@ -939,10 +933,7 @@ namespace Koturn.VRChat.Log
                 return false;
             }
 
-            if (TonRoundInfo != null)
-            {
-                TonRoundInfo.Result = TonRoundResult.Default;
-            }
+            TonRoundInfo?.Result = TonRoundResult.Default;
             TerrorNameSet.Clear();
             _tonEquippedItemIndex = 0;
 

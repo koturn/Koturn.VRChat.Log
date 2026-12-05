@@ -88,11 +88,11 @@ namespace Koturn.VRChat.Log
         /// <summary>
         /// <see cref="List{T}"/> of log file watching thread.
         /// </summary>
-        private readonly List<Thread> _threadList = new(InitialThreadListCapacity);
+        private readonly List<Thread> _threadList = [with(InitialThreadListCapacity)];
         /// <summary>
         /// <see cref="Dictionary{TKey, TValue}"/> of <see cref="Thread.ManagedThreadId"/> and instance of <see cref="ManualResetEvent"/>.
         /// </summary>
-        private readonly Dictionary<int, ManualResetEvent> _threadResetEventDict = new();
+        private readonly Dictionary<int, ManualResetEvent> _threadResetEventDict = [];
         /// <summary>
         /// <see cref="Lock"/> object of <see cref="_threadList"/> and <see cref="_threadResetEventDict"/>.
         /// </summary>
@@ -164,11 +164,8 @@ namespace Koturn.VRChat.Log
         /// <param name="millisecondsTimeout">Join timeout for each thread in milliseconds.</param>
         public void Stop(int millisecondsTimeout)
         {
-            if (_watcher != null)
-            {
-                _watcher.Dispose();
-                _watcher = null;
-            }
+            _watcher?.Dispose();
+            _watcher = null;
 
             Thread[] threads;
             ManualResetEvent[] mres;
@@ -178,7 +175,7 @@ namespace Koturn.VRChat.Log
                 {
                     return;
                 }
-                threads = _threadList.ToArray();
+                threads = [.. _threadList];
                 _threadList.Clear();
 
                 mres = new ManualResetEvent[_threadResetEventDict.Count];
