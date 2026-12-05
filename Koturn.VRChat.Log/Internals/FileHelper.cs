@@ -490,7 +490,7 @@ namespace Koturn.VRChat.Log.Internals
                 FileFlagAndAttributes flagsAndAttributes = FileFlagAndAttributes.AttrNormal,
                 IntPtr hTemplateFile = default);
 #else
-            [DllImport("kernel32.dll", EntryPoint = nameof(CreateFile) + "W", ExactSpelling = true, CharSet = CharSet.Unicode)]
+            [DllImport("kernel32.dll", EntryPoint = nameof(CreateFile) + "W", ExactSpelling = true, CharSet = CharSet.Unicode, SetLastError = true)]
             public static extern SafeFileHandle CreateFile(
                 string fileName,
                 GenericAccessRights desiredAccess,
