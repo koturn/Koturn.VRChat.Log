@@ -287,7 +287,7 @@ namespace Koturn.VRChat.Log
                     var prevFileSize = fs.Position;
 #if !WINDOWS
                     var fi = new FileInfo(filePath);
-#endif
+#endif  // !WINDOWS
                     while (!mre.WaitOne(WatchCycle))
                     {
 #if WINDOWS

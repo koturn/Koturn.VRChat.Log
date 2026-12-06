@@ -809,7 +809,7 @@ namespace Koturn.VRChat.Log
                     hasEmail = bool.Parse(line.AsSpan(12));
 #else
                     hasEmail = bool.Parse(line.Substring(12));
-#endif
+#endif  // NET7_0_OR_GREATER
                 }
                 else if (line.StartsWith("- hasBirthday: ", StringComparison.Ordinal))
                 {
@@ -817,7 +817,7 @@ namespace Koturn.VRChat.Log
                     hasBirthday = bool.Parse(line.AsSpan(15));
 #else
                     hasBirthday = bool.Parse(line.Substring(15));
-#endif
+#endif  // NET7_0_OR_GREATER
                 }
                 else if (line.StartsWith("- tos: ", StringComparison.Ordinal))
                 {
@@ -825,7 +825,7 @@ namespace Koturn.VRChat.Log
                     tos = int.Parse(line.AsSpan(7));
 #else
                     tos = int.Parse(line.Substring(7));
-#endif
+#endif  // NET7_0_OR_GREATER
                 }
                 // else if (line.StartsWith("- avatar: ", StringComparison.Ordinal))
                 // {

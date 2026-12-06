@@ -744,7 +744,7 @@ namespace Koturn.VRChat.Log
                 OnTonKillerUnlocked(TonTerrorIndexType.Normal, int.Parse(firstLine.AsSpan(offset + 6)));
 #else
                 OnTonKillerUnlocked(TonTerrorIndexType.Normal, int.Parse(firstLine.Substring(offset + 6)));
-#endif
+#endif  // NET7_0_OR_GREATER
                 return true;
             }
             if (IsSubstringAt("Alt Entry ", firstLine, offset))
@@ -753,7 +753,7 @@ namespace Koturn.VRChat.Log
                 OnTonKillerUnlocked(TonTerrorIndexType.Alternate, int.Parse(firstLine.AsSpan(offset + 10)));
 #else
                 OnTonKillerUnlocked(TonTerrorIndexType.Alternate, int.Parse(firstLine.Substring(offset + 10)));
-#endif
+#endif  // NET7_0_OR_GREATER
                 return true;
             }
 

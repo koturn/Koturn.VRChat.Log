@@ -374,7 +374,7 @@ namespace Koturn.VRChat.Log
 #else
             return s.Length - index >= part.Length
                 && s.IndexOf(part, index, part.Length, StringComparison.Ordinal) == index;
-#endif
+#endif  // NETSTANDARD2_1_OR_GREATER || NETCOREAPP2_1_OR_GREATER
         }
 
         /// <summary>
@@ -436,6 +436,6 @@ namespace Koturn.VRChat.Log
             }
             return val;
         }
-#endif
+#endif  // NETSTANDARD2_1_OR_GREATER || NETCOREAPP2_1_OR_GREATER
     }
 }
